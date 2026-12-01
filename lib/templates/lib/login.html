@@ -1,0 +1,7 @@
+<h1>ورود</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">ورود</button>
+</form>
+<a href="{% url ‘signup’ %}">حساب نداری؟ ثبت‌نام کن</a>

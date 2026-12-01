@@ -1,0 +1,12 @@
+<h1>{% if book %}ویرایش کتاب{% else %}ثبت کتاب جدید{% endif %}</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">
+        {% if book %}ذخیره تغییرات{% else %}ثبت کتاب{% endif %}
+    </button>
+</form>
+
+<br>
+<a href="{% url 'book_list' %}">بازگشت به لیست کتاب‌ها</a>

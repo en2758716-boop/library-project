@@ -1,0 +1,12 @@
+<h1>امانت‌های من</h1>
+<ul>
+    {% for loan in loans %}
+    <li>
+        {{ loan.book.title }} - {{ loan.loan_date }} -
+        {% if loan.return_date %}برگردانده شد{% else %}هنوز برنگردانده‌ای{% endif %}
+    </li>
+    {% empty %}
+    <li>هنوز کتابی امانت نگرفته‌ای</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'book_list' %}">بازگشت به لیست کتاب‌ها</a>

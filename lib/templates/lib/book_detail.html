@@ -1,0 +1,27 @@
+<h1>{{ book.title }}</h1>
+
+<p>نویسنده: {{ book.author }}</p>
+<p>ناشر: {{ book.publisher }}</p>
+<p>تاریخ انتشار: {{ book.publication_date }}</p>
+<p>موضوع: {{ book.get_genre_display }}</p>
+<p>وضعیت: {% if book.available %}موجود{% else %}ناموجود{% endif %}</p>
+
+<h3>امانت‌های این کتاب:</h3>
+<ul>
+    {% for loan in loans %}
+    <li>{{ loan.member.username }} - {{ loan.loan_date }}</li>
+    {% empty %}
+    <li>تا حالا کسی این کتاب را امانت نگرفته</li>
+    {% endfor %}
+</ul>
+{% if user.is_authenticated %}
+    {% if book.available %}
+    <form method="post" action="{% url 'loan_request' book.id %}">
+        {% csrf_token %}
+        <button type="submit">درخواست امانت</button>
+    </form>
+    {% endif %}
+{% else %}
+    <a href="{% url 'login' %}">برای امانت گرفتن وارد شو</a>
+{% endif %}
+<a href="{% url 'book_list' %}">بازگشت به لیست کتاب‌ها</a>

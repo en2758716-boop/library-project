@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>اعضای کتابخانه</title>
+</head>
+<body>
+
+<h2>اعضای کتابخانه</h2>
+
+<table border="1">
+    <tr>
+        <th>نام کاربری</th>
+        <th>ایمیل</th>
+    </tr>
+
+    {% for member in members %}
+    <tr>
+       <td>{{ member.username }}</td>
+       <td>{{ member.email }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
